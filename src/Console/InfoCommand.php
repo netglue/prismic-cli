@@ -8,7 +8,6 @@ use Override;
 use Primo\Cli\Assert;
 use Prismic\ApiClient;
 use Prismic\Document;
-use Prismic\Value\Bookmark;
 use Prismic\Value\Language;
 use Prismic\Value\Type;
 use Symfony\Component\Console\Command\Command;
@@ -91,7 +90,6 @@ final class InfoCommand extends Command
 
     /**
      * @psalm-suppress DeprecatedClass, DeprecatedMethod
-     * @todo Remove bookmark list in 2.0
      */
     private function showApiInfo(SymfonyStyle $style): void
     {
@@ -110,12 +108,6 @@ final class InfoCommand extends Command
                 implode(PHP_EOL, array_map(static function (Language $language): string {
                     return $language->name();
                 }, $this->apiClient->data()->languages())),
-            ],
-            [
-                'Bookmarks:',
-                implode(PHP_EOL, array_map(static function (Bookmark $bookmark): string {
-                    return sprintf('%s (%s)', $bookmark->name(), $bookmark->documentId());
-                }, $this->apiClient->data()->bookmarks())),
             ],
         ]);
     }
